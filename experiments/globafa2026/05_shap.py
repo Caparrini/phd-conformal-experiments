@@ -444,7 +444,7 @@ def _(
             feature_names=all_cols, plot_type="bar", show=False,
         )
         _fig_cimp = plt.gcf()
-        _fig_cimp.suptitle("SHAP Importance — predict_proba clase 1 (Default)", y=1.01)
+        _fig_cimp.suptitle("SHAP Importance — predict_proba class 1 (Default)", y=1.01)
         mlflow.log_figure(_fig_cimp, "shap/classic/importance.png",
                           save_kwargs={"bbox_inches": "tight"})
         plt.close(_fig_cimp)
@@ -479,7 +479,7 @@ def _(
                     _axes_pairs[_i][0], _x, _s, _y,
                     _col, shap_label="P(class=1)", proportion_ax=_axes_pairs[_i][1],
                 )
-            _fig_dn.suptitle("Dependencia numérica — classic SHAP class 1", fontsize=12)
+            _fig_dn.suptitle("Numerical dependence — classic SHAP class 1", fontsize=12)
             _fig_dn.tight_layout()
             mlflow.log_figure(_fig_dn, "shap/classic/dependence/numeric/class1.png",
                               save_kwargs={"bbox_inches": "tight"})
@@ -504,7 +504,7 @@ def _(
                     _labels, _col, shap_label="P(class=1)",
                     proportion_ax=_axes_pairs[_jj][1],
                 )
-            _fig_dc.suptitle("Dependencia categórica — classic SHAP class 1", fontsize=12)
+            _fig_dc.suptitle("Categorical dependence — classic SHAP class 1", fontsize=12)
             _fig_dc.tight_layout()
             mlflow.log_figure(_fig_dc, "shap/classic/dependence/categorical/class1.png",
                               save_kwargs={"bbox_inches": "tight"})
@@ -550,7 +550,7 @@ def _(
                         _axes_pairs[_i][0], _x, _s, _y,
                         _col, shap_label=_name, proportion_ax=_axes_pairs[_i][1],
                     )
-                _fig_dn.suptitle(f"Dependencia numérica — {_name}", fontsize=12)
+                _fig_dn.suptitle(f"Numerical dependence — {_name}", fontsize=12)
                 _fig_dn.tight_layout()
                 mlflow.log_figure(_fig_dn, f"shap/conformal/dependence/numeric/{_name}.png",
                                   save_kwargs={"bbox_inches": "tight"})
@@ -576,7 +576,7 @@ def _(
                         _labels, _col, shap_label=_name,
                         proportion_ax=_axes_pairs[_jj][1],
                     )
-                _fig_dc.suptitle(f"Dependencia categórica — {_name}", fontsize=12)
+                _fig_dc.suptitle(f"Categorical dependence — {_name}", fontsize=12)
                 _fig_dc.tight_layout()
                 mlflow.log_figure(_fig_dc, f"shap/conformal/dependence/categorical/{_name}.png",
                                   save_kwargs={"bbox_inches": "tight"})
