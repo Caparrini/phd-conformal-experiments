@@ -224,8 +224,13 @@ def _(
     _X_explain_tr = _preprocessor.transform(_X_explain_decoded)
     _X_background_tr = _preprocessor.transform(_X_background_decoded)
 
+    # An array background is wrapped by shap in maskers.Independent with
+    # max_samples=100, which would silently use 100 of the 300 background rows.
+    # Pass the masker explicitly so classic SHAP uses the same full background
+    # set as the conformal KernelSHAP below (like-for-like comparison).
     _explainer_tree = shap.TreeExplainer(
-        _xgb_model, _X_background_tr,
+        _xgb_model,
+        shap.maskers.Independent(_X_background_tr, max_samples=_X_background_tr.shape[0]),
         model_output="probability", feature_perturbation="interventional",
     )
     # Binary XGBoost probability output → shape (n_explain, n_features_expanded)
