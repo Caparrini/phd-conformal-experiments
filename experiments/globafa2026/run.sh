@@ -8,3 +8,4 @@ uv run 04_fcod.py
 uv run 05_shap.py
 uv run 06_alpha_sensitivity.py
 uv run 07_exact_shapley.py
+uv run 08_probability_baseline.py
